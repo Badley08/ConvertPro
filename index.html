@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConvertPro - Convertisseur de Fichiers Professionnel | PDF Excel Word</title>
+    <meta name="description" content="Convertisseur de fichiers professionnel en ligne. Convertissez PDF en Excel, Word en PDF, Excel en Word gratuitement. Sécurisé, rapide et sans inscription.">
+    <meta name="keywords" content="convertisseur PDF, PDF Excel, Word PDF, conversion fichiers, gratuit, en ligne, sécurisé">
+    <meta name="author" content="ConvertPro">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://badley08.github.io/LoreVault/">
+    <meta property="og:title" content="ConvertPro - Convertisseur de Fichiers Professionnel">
+    <meta property="og:description" content="Convertissez vos fichiers PDF, Excel et Word facilement et gratuitement">
+    <meta property="og:image" content="https://badley08.github.io/LoreVault/logo.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://badley08.github.io/LoreVault/">
+    <meta property="twitter:title" content="ConvertPro - Convertisseur de Fichiers Professionnel">
+    <meta property="twitter:description" content="Convertissez vos fichiers PDF, Excel et Word facilement et gratuitement">
+    <meta property="twitter:image" content="https://badley08.github.io/LoreVault/logo.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.4.0/docx.browser.min.js"></script>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ConvertPro",
+        "description": "Convertisseur de fichiers professionnel en ligne",
+        "url": "https://badley08.github.io/LoreVault/",
+        "applicationCategory": "Utility",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+</head>
+<body class="theme-dark">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Chargement de ConvertPro...</p>
+        </div>
+    </div>
+
+    <!-- Welcome Popup -->
+    <div id="welcome-popup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <div class="popup-logo">🔄</div>
+                <h2>Bienvenue sur ConvertPro</h2>
+                <button id="close-popup" class="close-btn" aria-label="Fermer">×</button>
+            </div>
+            <div class="popup-body">
+                <p>Convertissez facilement vos fichiers PDF, Excel et Word directement dans votre navigateur.</p>
+                <div class="features-grid">
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>100% Sécurisé</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">⚡</span>
+                        <span>Ultra Rapide</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🆓</span>
+                        <span>Gratuit</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔄</span>
+                        <span>Pas de limite</span>
+                    </div>
+                </div>
+                <p class="privacy-note">🛡️ Vos fichiers restent privés et ne sont jamais envoyés sur nos serveurs.</p>
+            </div>
+            <div class="popup-footer">
+                <button id="start-converting" class="btn-primary">Commencer à convertir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">🔄</div>
+                    <div class="brand-info">
+                        <h1 class="brand-name">ConvertPro</h1>
+                        <p class="tagline">Conversion professionnelle de fichiers</p>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <div class="theme-selector">
+                        <label for="theme-select" class="theme-label">Thème:</label>
+                        <select id="theme-select" class="theme-dropdown">
+                            <option value="theme-dark">🌙 Sombre</option>
+                            <option value="theme-light">☀️ Clair</option>
+                            <option value="theme-neon">⚡ Néon</option>
+                            <option value="theme-hacker">💻 Hacker</option>
+                            <option value="theme-vintage">📜 Vintage</option>
+                            <option value="theme-monochrome">⚫ Monochrome</option>
+                            <option value="theme-royal">👑 Royal</option>
+                            <option value="theme-glass">💎 Glassmorphisme</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Conversion Options -->
+            <div class="conversion-grid">
+                <!-- PDF to Excel -->
+                <div class="conversion-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h2>PDF vers Excel</h2>
+                        <p>Convertissez vos PDF en feuilles de calcul Excel</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="pdf-input" accept=".pdf" class="file-input">
+                            <label for="pdf-input" class="file-label">
+                                <span class="file-icon">📄</span>
+                                <span class="file-text">Sélectionner un PDF</span>
+                            </label>
+                            <button id="clear-pdf" class="clear-btn" title="Supprimer le fichier">×</button>
+                        </div>
+                        <div id="pdf-file-info" class="file-info"></div>
+                        <button id="convert-pdf" class="btn-convert" disabled>
+                            <span class="btn-icon">🔄</span>
+                            Convertir en Excel
+                        </button>
+                        <div id="pdf-status" class="status-message"></div>
+                    </div>
+                </div>
+
+                <!-- Excel to Word -->
+                <div class="conversion-card">
+                    <div class="card-header">
+                        <div class="card-icon">📝</div>
+                        <h2>Excel vers Word</h2>
+                        <p>Transformez vos tableurs en documents Word</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="excel-input" accept=".xlsx,.xls" class="file-input">
+                            <label for="excel-input" class="file-label">
+                                <span class="file-icon">📊</span>
+                                <span class="file-text">Sélectionner un Excel</span>
+                            </label>
+                            <button id="clear-excel" class="clear-btn" title="Supprimer le fichier">×</button>
+                        </div>
+                        <div id="excel-file-info" class="file-info"></div>
+                        <button id="convert-excel" class="btn-convert" disabled>
+                            <span class="btn-icon">🔄</span>
+                            Convertir en Word
+                        </button>
+                        <div id="excel-status" class="status-message"></div>
+                    </div>
+                </div>
+
+                <!-- Word to PDF -->
+                <div class="conversion-card">
+                    <div class="card-header">
+                        <div class="card-icon">📄</div>
+                        <h2>Word vers PDF</h2>
+                        <p>Créez des PDF à partir de vos documents Word</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="word-input" accept=".docx,.doc" class="file-input">
+                            <label for="word-input" class="file-label">
+                                <span class="file-icon">📝</span>
+                                <span class="file-text">Sélectionner un Word</span>
+                            </label>
+                            <button id="clear-word" class="clear-btn" title="Supprimer le fichier">×</button>
+                        </div>
+                        <div id="word-file-info" class="file-info"></div>
+                        <button id="convert-word" class="btn-convert" disabled>
+                            <span class="btn-icon">🔄</span>
+                            Convertir en PDF
+                        </button>
+                        <div id="word-status" class="status-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <h2>Pourquoi choisir ConvertPro?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Sécurité totale</h3>
+                        <p>Vos fichiers sont traités localement, aucune donnée n'est envoyée sur nos serveurs</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Conversion rapide</h3>
+                        <p>Convertissez vos fichiers en quelques secondes grâce à notre technologie optimisée</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Compatible mobile</h3>
+                        <p>Utilisez ConvertPro sur tous vos appareils : ordinateur, tablette ou smartphone</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🆓</div>
+                        <h3>Gratuit et illimité</h3>
+                        <p>Convertissez autant de fichiers que vous voulez, sans restriction ni inscription</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="logo">🔄</div>
+                    <p>&copy; 2025 ConvertPro. Développé avec 💙</p>
+                </div>
+                <div class="support-section">
+                    <a href="https://ko-fi.com/karlito08" target="_blank" rel="noopener" class="kofi-link">
+                        <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="Ko-fi" class="kofi-logo">
+                        <span>Soutenez-moi sur Ko-fi</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Progress Modal -->
+    <div id="progress-modal" class="progress-modal">
+        <div class="progress-content">
+            <div class="progress-header">
+                <h3 id="progress-title">Conversion en cours...</h3>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-text">Préparation...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
